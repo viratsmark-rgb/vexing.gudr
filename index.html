@@ -113,7 +113,7 @@
                 <button id="openGuideBtn" class="text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-colors px-2.5 py-1.5 rounded-lg hover:bg-white/5">
                     Как добавить проект?
                 </button>
-                <a href="https://github.com/viratsmark-rgb" target="_blank" rel="noopener noreferrer"
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-200 bg-white/5 hover:bg-white/10 border border-borderSubtle px-3 py-1.5 rounded-xl transition-all">
                     <!-- SVG иконка GitHub -->
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -137,7 +137,7 @@
 
             <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
                 Привет, я <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-emerald-400 to-purple-400">Марк</span>.<br>
-                Делаю лёгкие утилиты и игры.
+                Делаю инструменты и игры при помощи ИИ.
             </h1>
 
             <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -214,7 +214,7 @@
                     </div>
 
                     <p class="text-xs text-slate-500 font-mono leading-relaxed">
-                        💡 Совет: на публичном сайте на GitHub Pages безопаснее использовать прямую ссылку на бота или бесплатный Cloudflare Worker, чтобы не светить токен бота в исходном коде.
+                       
                     </p>
                 </div>
 
@@ -240,6 +240,11 @@
                                         class="w-full bg-[#0d1017] border border-borderSubtle text-sm text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-sky-500/70 focus:ring-1 focus:ring-sky-500/40 transition-all">
                                     <option value="Общий вопрос">Общий вопрос</option>
                                     <option value="MText+">MText+</option>
+                                    <option value="MAS Chat Lite">MAS Chat Lite</option>
+                                    <option value="Шахматы (WinForms)">Шахматы (WinForms)</option>
+                                    <option value="Поймай квадрат & Space Shooter">Поймай квадрат & Space Shooter</option>
+                                    <option value="Растровый редактор">Растровый редактор</option>
+                                    <option value="Космический полёт">Космический полёт</option>
                                     <option value="Идея / баг-репорт">Идея / баг-репорт</option>
                                 </select>
                             </div>
@@ -278,7 +283,7 @@
             </div>
             <div class="flex items-center gap-4">
                 <span>Размещено на <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white underline underline-offset-4">GitHub Pages</a></span>
-                <a href="https://github.com/viratsmark-rgb" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-emerald-400 transition-colors">Мой GitHub →</a>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-emerald-400 transition-colors">Мой GitHub →</a>
             </div>
         </div>
     </footer>
@@ -384,10 +389,10 @@
                 shortDesc: 'Лёгкий текстовый и код-редактор на Python с вкладками, проводником файлов, подсветкой синтаксиса, запуском по F5 и экспортом в MOBI.',
                 categories: ['Python', 'Утилиты'],
                 tags: ['Python', 'tkinter', 'MOBI', 'IDE'],
-                version: 'v1.4',
-                size: '~2.1 MB',
+                version: 'v1.0',
+                size: '~11.5 MB',
                 accent: 'from-blue-500/20 to-emerald-500/10',
-                downloadUrl: '#', // <-- TODO: замени на путь вида "downloads/MTextPlus.zip" или ссылку GitHub Releases
+                downloadUrl: 'https://github.com/viratsmark-rgb/vexing.gudr/releases/download/mtext%2B_1.0/MTextPlus_Setup.exe',
                 features: [
                     'Удобные вкладки и встроенный проводник файлов',
                     'Нумерация строк и подсветка синтаксиса кода',
@@ -396,101 +401,6 @@
                 ],
                 howToRun: 'python mtext_plus.py\n(или запустите готовый .exe из архива)'
             },
-            {
-                id: 'mas-chat-lite',
-                icon: '💬',
-                title: 'MAS Chat Lite',
-                shortDesc: 'Простой и лёгкий LAN-чат в одном файле на Python для быстрого общения по локальной сети без лишних зависимостей и серверов.',
-                categories: ['Python', 'Утилиты'],
-                tags: ['Python', 'socket', 'threading', 'tkinter'],
-                version: 'v1.0',
-                size: '~45 KB',
-                accent: 'from-emerald-500/20 to-cyan-500/10',
-                downloadUrl: '#', // <-- TODO: вставь ссылку на файл или релиз
-                features: [
-                    'Работает целиком из одного файла .py',
-                    'Мгновенный обмен сообщениями в локальной сети (LAN)',
-                    'Многопоточная обработка подключений на threading',
-                    'Не требует установки сторонних библиотек через pip'
-                ],
-                howToRun: 'python mas_chat_lite.py'
-            },
-            {
-                id: 'chess-winforms',
-                icon: '♟️',
-                title: 'Шахматы (WinForms)',
-                shortDesc: 'Классическая настольная шахматная программа на C# (Windows Forms), скомпилированная в SharpDevelop. Работает быстро и без интернета.',
-                categories: ['C# / WinForms'],
-                tags: ['C#', 'WinForms', 'SharpDevelop', 'Game'],
-                version: 'v1.1',
-                size: '~380 KB',
-                accent: 'from-purple-500/20 to-blue-500/10',
-                downloadUrl: '#', // <-- TODO: вставь ссылку на файл или релиз
-                features: [
-                    'Нативная Windows-программа без лишних библиотек',
-                    'Аккуратная доска и классические правила ходов',
-                    'Собрана в лёгкой среде SharpDevelop',
-                    'Мгновенный запуск на любой Windows'
-                ],
-                howToRun: 'Распакуйте архив и запустите Chess.exe'
-            },
-            {
-                id: 'arcade-pack-cs',
-                icon: '🕹️',
-                title: 'Поймай квадрат & Space Shooter',
-                shortDesc: 'Набор бодрых аркадных мини-игр на C# (Windows Forms) с быстрым запуском, простым управлением и отличной отзывчивостью.',
-                categories: ['C# / WinForms'],
-                tags: ['C#', 'WinForms', 'Arcade', 'Games'],
-                version: 'v1.2',
-                size: '~420 KB',
-                accent: 'from-fuchsia-500/20 to-purple-500/10',
-                downloadUrl: '#', // <-- TODO: вставь ссылку на файл или релиз
-                features: [
-                    'Две аркады в одном наборе: реакция и космо-шутер',
-                    'Минимальное потребление оперативной памяти',
-                    'Простое управление мышью и клавиатурой',
-                    'Не требует установки — работает из коробки'
-                ],
-                howToRun: 'Распакуйте архив и выберите нужный .exe файл'
-            },
-            {
-                id: 'raster-editor-cs',
-                icon: '🎨',
-                title: 'Растровый редактор',
-                shortDesc: 'Компактный графический редактор на C# для быстрого рисования, набросков и простого сохранения картинок без тяжёлых программ.',
-                categories: ['C# / WinForms'],
-                tags: ['C#', 'WinForms', 'Graphics', 'Tools'],
-                version: 'v1.0',
-                size: '~310 KB',
-                accent: 'from-amber-500/20 to-orange-500/10',
-                downloadUrl: '#', // <-- TODO: вставь ссылку на файл или релиз
-                features: [
-                    'Моментальный запуск в отличие от тяжёлых редакторов',
-                    'Удобные кисти и выбор цвета для быстрых скетчей',
-                    'Сохранение результата в популярные форматы изображений',
-                    'Чистый и понятный интерфейс Windows Forms'
-                ],
-                howToRun: 'Распакуйте архив и запустите Editor.exe'
-            },
-            {
-                id: 'space-flight-sb3',
-                icon: '🚀',
-                title: 'Космический полёт',
-                shortDesc: 'Аркадная игра в Scratch / TurboWarp (kosmicheskiy_polet.sb3) про захватывающий полёт в открытом космосе.',
-                categories: ['Scratch / TurboWarp'],
-                tags: ['Scratch', 'TurboWarp', '.sb3', 'Arcade'],
-                version: 'v1.0',
-                size: '~1.4 MB',
-                accent: 'from-indigo-500/20 to-blue-500/10',
-                downloadUrl: '#', // <-- TODO: например "downloads/kosmicheskiy_polet.sb3"
-                features: [
-                    'Готовый файл проекта kosmicheskiy_polet.sb3',
-                    'Можно открыть в Scratch или ускорить в TurboWarp',
-                    'Лёгкое управление и динамичный геймплей',
-                    'Удобно изучать и дорабатывать логику под себя'
-                ],
-                howToRun: 'Откройте kosmicheskiy_polet.sb3 на turbowarp.org или в Scratch Desktop'
-            }
         ];
 
         const categories = ['Все проекты', 'Python', 'C# / WinForms', 'Scratch / TurboWarp', 'Утилиты'];
