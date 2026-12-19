@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARK // DEV — Навайбкоженные проекты</title>
+    <!-- Подключаем Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключаем шрифты Inter и JetBrains Mono для кода/тегов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        surface: '#0f1117',
+                        card: '#161922',
+                        cardHover: '#1c202c',
+                        borderSubtle: '#262b3a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые стили и плавная прокрутка */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #090b10;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        /* Фоновое свечение */
+        .bg-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        /* Плавное появление карточек */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-card {
+            animation: fadeInUp 0.35s ease forwards;
+        }
+        /* Кастомный скроллбар для модального окна */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d3446;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #404a63;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Декоративный фон -->
+    <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+    <div class="fixed top-[-150px] left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-gradient-to-tr from-blue-600/15 via-emerald-500/10 to-purple-600/15 blur-[110px] pointer-events-none z-0"></div>
+
+    <!-- Шапка сайта (Navbar) -->
+    <header class="sticky top-0 z-30 border-b border-borderSubtle/70 bg-[#090b10]/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Логотип / Бренд -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 via-blue-500 to-purple-600 p-[1px]">
+                    <div class="w-full h-full bg-[#0f1117] rounded-[7px] flex items-center justify-center font-mono text-xs font-bold text-white group-hover:bg-transparent transition-colors">
+                        &gt;_
+                    </div>
+                </div>
+                <span class="font-mono font-bold tracking-tight text-white text-sm sm:text-base">
+                    MARK <span class="text-slate-500">//</span> <span class="text-emerald-400">DEV</span>
+                </span>
+            </a>
+
+            <!-- Навигация справа -->
+            <nav class="flex items-center gap-2 sm:gap-4">
+                <a href="#contact"
+                   class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-sky-400 hover:text-sky-300 bg-sky-500/10 hover:bg-sky-500/15 border border-sky-500/20 px-3 py-1.5 rounded-xl transition-all">
+                    <!-- SVG иконка Telegram -->
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <span>Написать</span>
+                </a>
+                <button id="openGuideBtn" class="text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-colors px-2.5 py-1.5 rounded-lg hover:bg-white/5">
+                    Как добавить проект?
+                </button>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-200 bg-white/5 hover:bg-white/10 border border-borderSubtle px-3 py-1.5 rounded-xl transition-all">
+                    <!-- SVG иконка GitHub -->
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                    <span class="hidden sm:inline">GitHub</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16">
+
+        <!-- Hero секция -->
+        <section class="max-w-3xl mb-12 sm:mb-16">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs mb-5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>vibe coding • бесплатно • без рекламы</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
+                Привет, я <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-emerald-400 to-purple-400">Марк</span>.<br>
+                Делаю лёгкие утилиты и игры.
+            </h1>
+
+            <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+                Здесь собраны мои навайбкоженные десктоп-программы, скрипты и мини-игры. Всё максимально простое, быстрое, запускается без лишних зависимостей и доступно для свободного скачивания.
+            </p>
+        </section>
+
+        <!-- Панель фильтров и поиска -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+            <!-- Вкладки категорий -->
+            <div id="filterTabs" class="flex flex-wrap items-center gap-2">
+                <!-- Кнопки будут сгенерированы через JS -->
+            </div>
+
+            <!-- Поле поиска -->
+            <div class="relative w-full lg:w-72">
+                <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Поиск по названию или описанию..."
+                    class="w-full bg-card border border-borderSubtle text-sm text-white placeholder-slate-500 rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:border-blue-500/70 focus:ring-1 focus:ring-blue-500/40 transition-all"
+                />
+            </div>
+        </section>
+
+        <!-- Сетка проектов -->
+        <section id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <!-- Карточки проектов рендерятся через JS -->
+        </section>
+
+        <!-- Состояние, если ничего не найдено -->
+        <div id="emptyState" class="hidden text-center py-20 px-4 border border-dashed border-borderSubtle rounded-2xl bg-card/40">
+            <div class="text-4xl mb-3">🕵️‍♂️</div>
+            <h3 class="text-lg font-semibold text-white mb-1">Ничего не нашлось</h3>
+            <p class="text-sm text-slate-400 mb-4">Попробуй изменить поисковый запрос или переключить категорию.</p>
+            <button id="resetFiltersBtn" class="text-sm font-medium text-emerald-400 hover:text-emerald-300 underline underline-offset-4">
+                Сбросить фильтры
+            </button>
+        </div>
+
+        <!-- Секция связи через Telegram-бота -->
+        <section id="contact" class="mt-20 sm:mt-24 pt-12 border-t border-borderSubtle/70">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <!-- Левая колонка: описание и прямая кнопка на бота -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 font-mono text-xs">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                        <span>telegram bot • обратная связь</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        Связаться со мной
+                    </h2>
+
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                        Нашёл баг, хочешь предложить идею для новой утилиты или просто поболтать про вайбкодинг? Напиши мне напрямую через Telegram-бота — отвечаю обычно быстро.
+                    </p>
+
+                    <!-- Прямая кнопка открытия бота (работает сразу без бэкенда) -->
+                    <div class="pt-1">
+                        <a id="tgDirectLink"
+                           href="https://t.me/YOUR_BOT_USERNAME"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-sky-500/20">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                            </svg>
+                            <span>Открыть бота в Telegram</span>
+                        </a>
+                    </div>
+
+                    <p class="text-xs text-slate-500 font-mono leading-relaxed">
+                        💡 Совет: на публичном сайте на GitHub Pages безопаснее использовать прямую ссылку на бота или бесплатный Cloudflare Worker, чтобы не светить токен бота в исходном коде.
+                    </p>
+                </div>
+
+                <!-- Правая колонка: встроенная форма отправки сообщения -->
+                <div class="lg:col-span-7 bg-card border border-borderSubtle rounded-2xl p-5 sm:p-7 shadow-xl">
+                    <div class="flex items-center justify-between gap-2 mb-5">
+                        <h3 class="text-base sm:text-lg font-semibold text-white">Написать через Telegram-бота</h3>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-slate-400 border border-borderSubtle">
+                            POST /sendMessage
+                        </span>
+                    </div>
+
+                    <form id="tgContactForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="tgName" class="block text-xs font-mono text-slate-400 mb-1.5">Имя / ник</label>
+                                <input id="tgName" type="text" required placeholder="@username или имя"
+                                       class="w-full bg-[#0d1017] border border-borderSubtle text-sm text-white placeholder-slate-500 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-sky-500/70 focus:ring-1 focus:ring-sky-500/40 transition-all" />
+                            </div>
+                            <div>
+                                <label for="tgTopic" class="block text-xs font-mono text-slate-400 mb-1.5">Тема / проект</label>
+                                <select id="tgTopic"
+                                        class="w-full bg-[#0d1017] border border-borderSubtle text-sm text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-sky-500/70 focus:ring-1 focus:ring-sky-500/40 transition-all">
+                                    <option value="Общий вопрос">Общий вопрос</option>
+                                    <option value="MText+">MText+</option>
+                                    <option value="MAS Chat Lite">MAS Chat Lite</option>
+                                    <option value="Шахматы (WinForms)">Шахматы (WinForms)</option>
+                                    <option value="Поймай квадрат & Space Shooter">Поймай квадрат & Space Shooter</option>
+                                    <option value="Растровый редактор">Растровый редактор</option>
+                                    <option value="Космический полёт">Космический полёт</option>
+                                    <option value="Идея / баг-репорт">Идея / баг-репорт</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="tgMessage" class="block text-xs font-mono text-slate-400 mb-1.5">Сообщение</label>
+                            <textarea id="tgMessage" rows="4" required placeholder="Напиши свой вопрос, отзыв или идею..."
+                                      class="w-full bg-[#0d1017] border border-borderSubtle text-sm text-white placeholder-slate-500 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-sky-500/70 focus:ring-1 focus:ring-sky-500/40 transition-all resize-y"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                            <span id="tgFormStatus" class="text-xs text-slate-500 font-mono"></span>
+                            <button id="tgSubmitBtn" type="submit"
+                                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-sky-500/10 disabled:opacity-60 disabled:cursor-not-allowed">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                                </svg>
+                                <span>Отправить в Telegram</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Футер -->
+    <footer class="relative z-10 border-t border-borderSubtle/70 mt-12 bg-[#090b10]/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div class="flex items-center gap-2 font-mono">
+                <span class="text-slate-300">MARK // DEV</span>
+                <span>•</span>
+                <span>© <span id="currentYear"></span></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span>Размещено на <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white underline underline-offset-4">GitHub Pages</a></span>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-emerald-400 transition-colors">Мой GitHub →</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно "Подробнее" о проекте -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <!-- Затемнение фона -->
+        <div id="modalBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+
+        <!-- Контейнер модалки -->
+        <div class="relative z-10 w-full max-w-xl max-h-[90vh] overflow-y-auto bg-card border border-borderSubtle rounded-2xl shadow-2xl p-6 sm:p-7 animate-card">
+            <button id="closeModalBtn" aria-label="Закрыть"
+                    class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                ✕
+            </button>
+
+            <div class="flex items-start gap-4 mb-5 pr-8">
+                <div id="modalIcon" class="w-12 h-12 rounded-xl bg-white/5 border border-borderSubtle flex items-center justify-center text-2xl shrink-0"></div>
+                <div>
+                    <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white leading-snug"></h2>
+                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                        <span id="modalVersion" class="font-mono text-xs px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20"></span>
+                        <span id="modalSize" class="font-mono text-xs px-2 py-0.5 rounded-md bg-white/5 text-slate-300 border border-borderSubtle"></span>
+                    </div>
+                </div>
+            </div>
+
+            <p id="modalDesc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5"></p>
+
+            <!-- Теги технологий -->
+            <div id="modalTags" class="flex flex-wrap gap-2 mb-6"></div>
+
+            <!-- Особенности -->
+            <div class="mb-6">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Особенности</h3>
+                <ul id="modalFeatures" class="space-y-2 text-sm text-slate-300"></ul>
+            </div>
+
+            <!-- Как запустить -->
+            <div class="mb-6 p-4 rounded-xl bg-[#0d1017] border border-borderSubtle">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Как запустить</h3>
+                <p id="modalRun" class="font-mono text-xs sm:text-sm text-emerald-400 leading-relaxed whitespace-pre-wrap"></p>
+            </div>
+
+            <!-- Кнопки действий -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a id="modalDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-blue-600 hover:from-emerald-400 hover:to-blue-500 text-white font-semibold text-sm px-5 py-3 rounded-xl transition-all shadow-lg shadow-emerald-500/10">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+                    </svg>
+                    <span>Скачать</span>
+                </a>
+                <button id="modalCloseSecondary"
+                        class="sm:w-auto px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-sm font-medium border border-borderSubtle transition-colors">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно-подсказка "Как добавить новый проект" -->
+    <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div id="guideBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+        <div class="relative z-10 w-full max-w-lg bg-card border border-borderSubtle rounded-2xl shadow-2xl p-6 animate-card">
+            <button id="closeGuideBtn" aria-label="Закрыть"
+                    class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                ✕
+            </button>
+            <h2 class="text-lg font-bold text-white mb-3 pr-8">💡 Как добавлять файлы и проекты</h2>
+            <ol class="space-y-3 text-sm text-slate-300 list-decimal list-inside leading-relaxed">
+                <li>Создай папку <code class="font-mono text-emerald-400 bg-white/5 px-1.5 py-0.5 rounded">downloads</code> в репозитории (или загружай архивы/exe через вкладку <strong>Releases</strong> на GitHub).</li>
+                <li>Открой <code class="font-mono text-emerald-400 bg-white/5 px-1.5 py-0.5 rounded">index.html</code> и найди массив <code class="font-mono text-blue-400">const projects = [...]</code> внизу файла.</li>
+                <li>Замени заглушку <code class="font-mono text-purple-300">downloadUrl: "#"</code> на ссылку на файл, например: <code class="font-mono text-slate-200">"downloads/mtext-plus.zip"</code> или прямую ссылку из GitHub Releases.</li>
+                <li>Чтобы добавить новый проект, просто скопируй любой блок в массиве и поменяй текст.</li>
+            </ol>
+            <button id="guideOkBtn" class="mt-6 w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-medium transition-colors">
+                Понятно, закрыть
+            </button>
+        </div>
+    </div>
+
+    <!-- Встроенное уведомление (Toast) для ссылок-заглушек -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 border border-emerald-500/40 text-sm text-slate-100 shadow-2xl">
+        <span class="text-emerald-400">ℹ️</span>
+        <span id="toastText">Ссылка ещё не прикреплена. Замени downloadUrl в коде index.html!</span>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * СПИСОК ПРОЕКТОВ
+         * Чтобы поменять ссылку для скачивания, просто замени '#' в поле downloadUrl:
+         * - На локальный файл в репозитории: "downloads/имя_файла.zip"
+         * - Или на прямую ссылку из GitHub Releases: "https://github.com/НИК/РЕПО/releases/download/v1.0/app.exe"
+         * =========================================================================
+         */
+        const projects = [
+            {
+                id: 'mtext-plus',
+                icon: '📝',
+                title: 'MText+',
+                shortDesc: 'Лёгкий текстовый и код-редактор на Python с вкладками, проводником файлов, подсветкой синтаксиса, запуском по F5 и экспортом в MOBI.',
+                categories: ['Python', 'Утилиты'],
+                tags: ['Python', 'tkinter', 'MOBI', 'IDE'],
+                version: 'v1.4',
+                size: '~2.1 MB',
+                accent: 'from-blue-500/20 to-emerald-500/10',
+                downloadUrl: '#', // <-- TODO: замени на путь вида "downloads/MTextPlus.zip" или ссылку GitHub Releases
+                features: [
+                    'Удобные вкладки и встроенный проводник файлов',
+                    'Нумерация строк и подсветка синтаксиса кода',
+                    'Мгновенный запуск скриптов по клавише F5',
+                    'Экспорт текстовых файлов в формат электронных книг MOBI'
+                ],
+                howToRun: 'python mtext_plus.py\n(или запустите готовый .exe из архива)'
+            },
+            {
+                id: 'mas-chat-lite',
+                icon: '💬',
+                title: 'MAS Chat Lite',
+                shortDesc: 'Простой и лёгкий LAN-чат в одном файле на Python для быстрого общения по локальной сети без лишних зависимостей и серверов.',
+                categories: ['Python', 'Утилиты'],
+                tags: ['Python', 'socket', 'threading', 'tkinter'],
+                version: 'v1.0',
+                size: '~45 KB',
+                accent: 'from-emerald-500/20 to-cyan-500/10',
+                downloadUrl: '#', // <-- TODO: вставь ссылку на файл или релиз
+                features: [
+                    'Работает целиком из одного файла .py',
+                    'Мгновенный обмен сообщениями в локальной сети (LAN)',
+                    'Многопоточная обработка подключений на threading',
+                    'Не требует установки сторонних библиотек через pip'
+                ],
+                howToRun: 'python mas_chat_lite.py'
+            },
+            {
+                id: 'chess-winforms',
+                icon: '♟️',
+                title: 'Шахматы (WinForms)',
+                shortDesc: 'Классическая настольная шахматная программа на C# (Windows Forms), скомпилированная в SharpDevelop. Работает быстро и без интернета.',
+                categories: ['C# / WinForms'],
+                tags: ['C#', 'WinForms', 'SharpDevelop', 'Game'],
+                version: 'v1.1',
+                size: '~380 KB',
+                accent: 'from-purple-500/20 to-blue-500/10',
+                downloadUrl: '#', // <-- TODO: вставь ссылку на файл или релиз
+                features: [
+                    'Нативная Windows-программа без лишних библиотек',
+                    'Аккуратная доска и классические правила ходов',
+                    'Собрана в лёгкой среде SharpDevelop',
+                    'Мгновенный запуск на любой Windows'
+                ],
+                howToRun: 'Распакуйте архив и запустите Chess.exe'
+            },
+            {
+                id: 'arcade-pack-cs',
+                icon: '🕹️',
+                title: 'Поймай квадрат & Space Shooter',
+                shortDesc: 'Набор бодрых аркадных мини-игр на C# (Windows Forms) с быстрым запуском, простым управлением и отличной отзывчивостью.',
+                categories: ['C# / WinForms'],
+                tags: ['C#', 'WinForms', 'Arcade', 'Games'],
+                version: 'v1.2',
+                size: '~420 KB',
+                accent: 'from-fuchsia-500/20 to-purple-500/10',
+                downloadUrl: '#', // <-- TODO: вставь ссылку на файл или релиз
+                features: [
+                    'Две аркады в одном наборе: реакция и космо-шутер',
+                    'Минимальное потребление оперативной памяти',
+                    'Простое управление мышью и клавиатурой',
+                    'Не требует установки — работает из коробки'
+                ],
+                howToRun: 'Распакуйте архив и выберите нужный .exe файл'
+            },
+            {
+                id: 'raster-editor-cs',
+                icon: '🎨',
+                title: 'Растровый редактор',
+                shortDesc: 'Компактный графический редактор на C# для быстрого рисования, набросков и простого сохранения картинок без тяжёлых программ.',
+                categories: ['C# / WinForms'],
+                tags: ['C#', 'WinForms', 'Graphics', 'Tools'],
+                version: 'v1.0',
+                size: '~310 KB',
+                accent: 'from-amber-500/20 to-orange-500/10',
+                downloadUrl: '#', // <-- TODO: вставь ссылку на файл или релиз
+                features: [
+                    'Моментальный запуск в отличие от тяжёлых редакторов',
+                    'Удобные кисти и выбор цвета для быстрых скетчей',
+                    'Сохранение результата в популярные форматы изображений',
+                    'Чистый и понятный интерфейс Windows Forms'
+                ],
+                howToRun: 'Распакуйте архив и запустите Editor.exe'
+            },
+            {
+                id: 'space-flight-sb3',
+                icon: '🚀',
+                title: 'Космический полёт',
+                shortDesc: 'Аркадная игра в Scratch / TurboWarp (kosmicheskiy_polet.sb3) про захватывающий полёт в открытом космосе.',
+                categories: ['Scratch / TurboWarp'],
+                tags: ['Scratch', 'TurboWarp', '.sb3', 'Arcade'],
+                version: 'v1.0',
+                size: '~1.4 MB',
+                accent: 'from-indigo-500/20 to-blue-500/10',
+                downloadUrl: '#', // <-- TODO: например "downloads/kosmicheskiy_polet.sb3"
+                features: [
+                    'Готовый файл проекта kosmicheskiy_polet.sb3',
+                    'Можно открыть в Scratch или ускорить в TurboWarp',
+                    'Лёгкое управление и динамичный геймплей',
+                    'Удобно изучать и дорабатывать логику под себя'
+                ],
+                howToRun: 'Откройте kosmicheskiy_polet.sb3 на turbowarp.org или в Scratch Desktop'
+            }
+        ];
+
+        const categories = ['Все проекты', 'Python', 'C# / WinForms', 'Scratch / TurboWarp', 'Утилиты'];
+
+        // Состояние фильтров
+        let activeCategory = 'Все проекты';
+        let searchQuery = '';
+
+        // Элементы DOM
+        const filterTabsEl = document.getElementById('filterTabs');
+        const projectsGridEl = document.getElementById('projectsGrid');
+        const searchInputEl = document.getElementById('searchInput');
+        const emptyStateEl = document.getElementById('emptyState');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+        // Элементы модального окна проекта
+        const projectModal = document.getElementById('projectModal');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalCloseSecondary = document.getElementById('modalCloseSecondary');
+
+        // Элементы модального окна инструкции
+        const guideModal = document.getElementById('guideModal');
+        const guideBackdrop = document.getElementById('guideBackdrop');
+        const openGuideBtn = document.getElementById('openGuideBtn');
+        const closeGuideBtn = document.getElementById('closeGuideBtn');
+        const guideOkBtn = document.getElementById('guideOkBtn');
+
+        // Toast уведомление
+        const toastEl = document.getElementById('toast');
+        const toastTextEl = document.getElementById('toastText');
+        let toastTimer = null;
+
+        function showToast(message) {
+            toastTextEl.textContent = message;
+            toastEl.classList.remove('hidden');
+            toastEl.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.add('hidden');
+                toastEl.classList.remove('flex');
+            }, 3500);
+        }
+
+        // Отрисовка кнопок категорий
+        function renderTabs() {
+            filterTabsEl.innerHTML = '';
+            categories.forEach(cat => {
+                const isActive = cat === activeCategory;
+                const btn = document.createElement('button');
+                btn.textContent = cat;
+                btn.className = isActive
+                    ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-slate-950 shadow-sm transition-all'
+                    : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-card text-slate-400 border border-borderSubtle hover:text-white hover:border-slate-600 transition-all';
+                btn.addEventListener('click', () => {
+                    activeCategory = cat;
+                    renderTabs();
+                    renderProjects();
+                });
+                filterTabsEl.appendChild(btn);
+            });
+        }
+
+        // Обработка клика по кнопке "Скачать"
+        function handleDownloadClick(event, project) {
+            if (!project.downloadUrl || project.downloadUrl === '#') {
+                event.preventDefault();
+                showToast(`Для «${project.title}» ещё не добавлена ссылка. Укажи downloadUrl в index.html`);
+            }
+        }
+
+        // Отрисовка карточек проектов
+        function renderProjects() {
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = projects.filter(p => {
+                const matchesCategory = activeCategory === 'Все проекты' || p.categories.includes(activeCategory);
+                const matchesSearch = !q ||
+                    p.title.toLowerCase().includes(q) ||
+                    p.shortDesc.toLowerCase().includes(q) ||
+                    p.tags.some(tag => tag.toLowerCase().includes(q));
+                return matchesCategory && matchesSearch;
+            });
+
+            projectsGridEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyStateEl.classList.remove('hidden');
+                return;
+            }
+            emptyStateEl.classList.add('hidden');
+
+            filtered.forEach((project, index) => {
+                const card = document.createElement('article');
+                card.className = 'animate-card group relative flex flex-col justify-between bg-card border border-borderSubtle hover:border-slate-600/80 rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/40 overflow-hidden';
+                card.style.animationDelay = `${index * 45}ms`;
+
+                const tagsHtml = project.tags.map(tag =>
+                    `<span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-borderSubtle">${tag}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <!-- Мягкий градиентный блик при наведении -->
+                    <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b ${project.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <!-- Верхняя строка: иконка + бейджи -->
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-white/5 border border-borderSubtle flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
+                                ${project.icon}
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                    ${project.version}
+                                </span>
+                                <span class="font-mono text-[11px] text-slate-500">
+                                    ${project.size}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Название и описание -->
+                        <h3 class="text-lg font-bold text-white group-hover:text-emerald-300 transition-colors mb-2">
+                            ${project.title}
+                        </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                            ${project.shortDesc}
+                        </p>
+
+                        <!-- Теги стека -->
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            ${tagsHtml}
+                        </div>
+                    </div>
+
+                    <!-- Кнопки действий -->
+                    <div class="relative z-10 flex items-center gap-2.5 pt-4 border-t border-borderSubtle/70">
+                        <a href="${project.downloadUrl}" target="_blank" rel="noopener noreferrer"
+                           data-download-id="${project.id}"
+                           class="flex-1 inline-flex items-center justify-center gap-1.5 bg-white text-slate-950 hover:bg-emerald-400 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+                            </svg>
+                            <span>Скачать</span>
+                        </a>
+                        <button type="button" data-details-id="${project.id}"
+                                class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-borderSubtle text-slate-200 text-xs sm:text-sm font-medium transition-colors">
+                            Подробнее
+                        </button>
+                    </div>
+                `;
+
+                // Слушатели событий на кнопках карточки
+                card.querySelector('[data-download-id]').addEventListener('click', (e) => handleDownloadClick(e, project));
+                card.querySelector('[data-details-id]').addEventListener('click', () => openProjectModal(project));
+
+                projectsGridEl.appendChild(card);
+            });
+        }
+
+        // Открытие модалки проекта
+        function openProjectModal(project) {
+            document.getElementById('modalIcon').textContent = project.icon;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalVersion').textContent = project.version;
+            document.getElementById('modalSize').textContent = project.size;
+            document.getElementById('modalDesc').textContent = project.shortDesc;
+
+            const tagsEl = document.getElementById('modalTags');
+            tagsEl.innerHTML = project.tags.map(tag =>
+                `<span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 border border-borderSubtle">${tag}</span>`
+            ).join('');
+
+            const featuresEl = document.getElementById('modalFeatures');
+            featuresEl.innerHTML = project.features.map(f =>
+                `<li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span><span>${f}</span></li>`
+            ).join('');
+
+            document.getElementById('modalRun').textContent = project.howToRun;
+
+            const dlBtn = document.getElementById('modalDownloadBtn');
+            dlBtn.href = project.downloadUrl;
+            dlBtn.onclick = (e) => handleDownloadClick(e, project);
+
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.add('hidden');
+            projectModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Модалка инструкции
+        function openGuideModal() {
+            guideModal.classList.remove('hidden');
+            guideModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGuideModal() {
+            guideModal.classList.add('hidden');
+            guideModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Инициализация событий
+        searchInputEl.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProjects();
+        });
+
+        resetFiltersBtn.addEventListener('click', () => {
+            activeCategory = 'Все проекты';
+            searchQuery = '';
+            searchInputEl.value = '';
+            renderTabs();
+            renderProjects();
+        });
+
+        closeModalBtn.addEventListener('click', closeProjectModal);
+        modalCloseSecondary.addEventListener('click', closeProjectModal);
+        modalBackdrop.addEventListener('click', closeProjectModal);
+
+        openGuideBtn.addEventListener('click', openGuideModal);
+        closeGuideBtn.addEventListener('click', closeGuideModal);
+        guideOkBtn.addEventListener('click', closeGuideModal);
+        guideBackdrop.addEventListener('click', closeGuideModal);
+
+        // Закрытие модалок по Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeGuideModal();
+            }
+        });
+
+        // Текущий год в футере
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        /**
+         * =========================================================================
+         * НАСТРОЙКА TELEGRAM-БОТА
+         * 1. Создай бота через @BotFather и скопируй его токен и username.
+         * 2. Узнай свой Chat ID (например, через @userinfobot).
+         * 3. ВАЖНО ПО БЕЗОПАСНОСТИ: не храни реальный botToken в открытом
+         *    публичном репозитории на GitHub, иначе его может использовать любой!
+         *    Безопасные варианты:
+         *    - Использовать только прямую кнопку https://t.me/YOUR_BOT_USERNAME
+         *    - Или отправлять форму через бесплатный прокси (например, Cloudflare Worker).
+         * =========================================================================
+         */
+        const TELEGRAM_CONFIG = {
+            botUsername: 'YOUR_BOT_USERNAME', // Например: 'mark_dev_feedback_bot' (без @)
+            botToken: 'YOUR_BOT_TOKEN',       // Токен от @BotFather (оставь заглушку для демо-режима)
+            chatId: 'YOUR_CHAT_ID'            // Твой Telegram Chat ID (число или строка)
+        };
+
+        // Автоматически обновляем прямую ссылку на бота из TELEGRAM_CONFIG
+        const tgDirectLinkEl = document.getElementById('tgDirectLink');
+        if (tgDirectLinkEl && TELEGRAM_CONFIG.botUsername) {
+            tgDirectLinkEl.href = `https://t.me/${TELEGRAM_CONFIG.botUsername.replace(/^@/, '')}`;
+        }
+
+        // Обработка отправки формы обратной связи в Telegram
+        const tgContactForm = document.getElementById('tgContactForm');
+        const tgSubmitBtn = document.getElementById('tgSubmitBtn');
+        const tgFormStatus = document.getElementById('tgFormStatus');
+
+        if (tgContactForm) {
+            tgContactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('tgName').value.trim();
+                const topic = document.getElementById('tgTopic').value;
+                const message = document.getElementById('tgMessage').value.trim();
+
+                if (!name || !message) {
+                    showToast('Заполни имя и сообщение перед отправкой.');
+                    return;
+                }
+
+                // Проверяем, заполнены ли botToken и chatId
+                const isConfigured =
+                    TELEGRAM_CONFIG.botToken &&
+                    TELEGRAM_CONFIG.botToken !== 'YOUR_BOT_TOKEN' &&
+                    TELEGRAM_CONFIG.chatId &&
+                    TELEGRAM_CONFIG.chatId !== 'YOUR_CHAT_ID';
+
+                if (!isConfigured) {
+                    // Демо-режим / понятная подсказка, если токен ещё не указан
+                    showToast('Демо-режим: укажи botToken и chatId в TELEGRAM_CONFIG в коде index.html (или пользуйся прямой кнопкой на бота).');
+                    tgFormStatus.textContent = '⚠ Токен бота не настроен (демо-режим)';
+                    tgFormStatus.className = 'text-xs text-amber-400 font-mono';
+                    return;
+                }
+
+                const text =
+                    `📬 Новое сообщение с сайта MARK // DEV\n\n` +
+                    `👤 От: ${name}\n` +
+                    `🏷 Тема: ${topic}\n\n` +
+                    `💬 Сообщение:\n${message}`;
+
+                tgSubmitBtn.disabled = true;
+                tgFormStatus.textContent = 'Отправка...';
+                tgFormStatus.className = 'text-xs text-sky-400 font-mono';
+
+                try {
+                    const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: TELEGRAM_CONFIG.chatId,
+                            text
+                        })
+                    });
+
+                    const data = await response.json();
+                    if (!response.ok || !data.ok) {
+                        throw new Error(data.description || 'Ошибка Telegram API');
+                    }
+
+                    tgContactForm.reset();
+                    tgFormStatus.textContent = '✓ Сообщение отправлено в Telegram!';
+                    tgFormStatus.className = 'text-xs text-emerald-400 font-mono';
+                    showToast('Сообщение успешно отправлено в Telegram-бота!');
+                } catch (err) {
+                    console.error('Telegram send error:', err);
+                    tgFormStatus.textContent = '✕ Не удалось отправить. Попробуй через прямую кнопку.';
+                    tgFormStatus.className = 'text-xs text-rose-400 font-mono';
+                    showToast('Ошибка отправки. Проверь токен/Chat ID или напиши напрямую в Telegram.');
+                } finally {
+                    tgSubmitBtn.disabled = false;
+                }
+            });
+        }
+
+        // Первый рендер
+        renderTabs();
+        renderProjects();
+    </script>
+</body>
+</html>
