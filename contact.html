@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Связаться с vexing.gudr</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#090d16;color:#eff8f5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+.wrap{width:min(100%,640px)}.brand{color:#38e3af;font-weight:800;letter-spacing:1.6px;font-size:14px}
+.card{background:#121b2b;border:1px solid #294356;border-radius:20px;padding:clamp(20px,5vw,34px);box-shadow:0 20px 60px #0005}
+h1{font-size:clamp(25px,5vw,36px);margin:8px 0}p{color:#afc4cb;line-height:1.55}
+label{display:block;font-size:14px;margin:20px 0 7px;color:#e7f6f3}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #456074;background:#091522;color:white;font:inherit}textarea{min-height:140px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #40dcae;outline-offset:2px}
+button{background:#24c494;border:0;color:#04221c;padding:13px 20px;border-radius:10px;font-weight:800;cursor:pointer;font:inherit}button:disabled{opacity:.5;cursor:wait}
+.status{margin-top:14px;line-height:1.5;white-space:pre-wrap}a{color:#55e6b9}.muted{font-size:13px}.hide{display:none}.replies{border-top:1px solid #395160;margin-top:22px;padding-top:12px}.reply{padding:14px;border-radius:10px;background:#0a2930;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.link{overflow-wrap:anywhere}
+</style>
+</head>
+<body><main class="wrap"><div class="brand">VEXING.GUDR / SUPPORT</div><section class="card">
+<div id="compose"><h1>Написать мне</h1><p>Вопросы, сообщения о MText+ и идеи. Ответ можно будет прочитать по личной ссылке, даже без Telegram.</p>
+<form id="contactForm">
+<label for="name">Имя или ник</label><input id="name" maxlength="60" required autocomplete="nickname" placeholder="Как к вам обращаться?">
+<label for="topic">Тема</label><select id="topic"><option>Общий вопрос</option><option>MText+</option><option>Идея / баг-репорт</option></select>
+<label for="message">Сообщение</label><textarea id="message" maxlength="3000" required placeholder="Напишите сообщение..."></textarea>
+<div style="margin:22px 0" class="cf-turnstile" data-sitekey="0x4AAAAAAG3hiyQ4ul7NPi1G" data-theme="dark"></div>
+<button type="submit" id="submit">Отправить</button><p class="muted">Не указывайте пароли и другие секретные данные.</p>
+</form></div>
+<div id="ticketView" class="hide"><h1>Ваше обращение 📬</h1><p>Сохраните ссылку на эту страницу: по ней можно прочитать ответ. Не публикуйте её.</p><p class="link" id="ticketLink"></p><button type="button" id="refresh">Проверить ответы</button><div class="replies" id="replies" aria-live="polite"></div><p><a href="contact.html">Новое обращение</a></p></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+</section><p class="muted">Также можно написать в <a href="https://t.me/vexing_dot_gudr_bot">Telegram-бота</a>.</p></main>
+<script>
+(()=>{
+'use strict';
+const API='https://vexing-gudr-bot.viratsmark.workers.dev';
+const $=id=>document.getElementById(id), status=$('status');
+let ticket=null;
+const getTicketFromHash=()=>{const match=location.hash.match(/^#ticket=([0-9a-f-]{36})\.([0-9a-f-]{72})$/);return match?{id:match[1],access:match[2]}:null;};
+async function check(){
+  const t=ticket||getTicketFromHash();if(!t)return;
+  status.textContent='Проверяю ответы...';
+  try{
+    const r=await fetch(`${API}/ticket?id=${encodeURIComponent(t.id)}&access=${encodeURIComponent(t.access)}`);
+    const d=await r.json();if(!r.ok)throw Error(d.error||'Не удалось загрузить обращения.');
+    const box=$('replies');box.textContent='';
+    if(!d.replies?.length){box.textContent='Ответов пока нет. Загляните сюда позднее.';}
+    else for(const item of d.replies){const div=document.createElement('div');div.className='reply';div.textContent=item.text;box.appendChild(div);}
+    status.textContent='';
+  }catch(e){status.textContent=e.message||'Ошибка соединения.';}
+}
+function showTicket(t){ticket=t;location.hash=`ticket=${t.id}.${t.access}`;$('compose').classList.add('hide');$('ticketView').classList.remove('hide');const link=location.href;$('ticketLink').textContent=link;check();}
+$('refresh').addEventListener('click',check);
+$('contactForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();const button=$('submit');button.disabled=true;status.textContent='Отправляем...';
+  const name=$('name').value.trim(),topic=$('topic').value,message=$('message').value.trim();
+  const turnstileToken=document.querySelector('[name="cf-turnstile-response"]')?.value||'';
+  try{
+    if(!turnstileToken)throw Error('Пройдите проверку Turnstile.');
+    if(!name||!message)throw Error('Заполните имя и сообщение.');
+    const r=await fetch(`${API}/contact`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,topic,message,turnstileToken})});
+    const data=await r.json();if(!r.ok||!data.ok)throw Error(data.error||'Не удалось отправить сообщение.');
+    showTicket({id:data.id,access:data.access});status.textContent='✅ Сообщение отправлено!';
+  }catch(e){status.textContent=e.message||'Ошибка отправки.';if(window.turnstile)window.turnstile.reset();}
+  finally{button.disabled=false;}
+});
+const fromHash=getTicketFromHash();if(fromHash)showTicket(fromHash);
+})();
+</script>
+</body></html>
