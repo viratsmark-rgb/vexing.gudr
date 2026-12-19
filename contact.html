@@ -1,68 +1,15 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Связаться с vexing.gudr</title>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#090d16;color:#eff8f5}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
-.wrap{width:min(100%,640px)}.brand{color:#38e3af;font-weight:800;letter-spacing:1.6px;font-size:14px}
-.card{background:#121b2b;border:1px solid #294356;border-radius:20px;padding:clamp(20px,5vw,34px);box-shadow:0 20px 60px #0005}
-h1{font-size:clamp(25px,5vw,36px);margin:8px 0}p{color:#afc4cb;line-height:1.55}
-label{display:block;font-size:14px;margin:20px 0 7px;color:#e7f6f3}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #456074;background:#091522;color:white;font:inherit}textarea{min-height:140px;resize:vertical}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #40dcae;outline-offset:2px}
-button{background:#24c494;border:0;color:#04221c;padding:13px 20px;border-radius:10px;font-weight:800;cursor:pointer;font:inherit}button:disabled{opacity:.5;cursor:wait}
-.status{margin-top:14px;line-height:1.5;white-space:pre-wrap}a{color:#55e6b9}.muted{font-size:13px}.hide{display:none}.replies{border-top:1px solid #395160;margin-top:22px;padding-top:12px}.reply{padding:14px;border-radius:10px;background:#0a2930;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}.link{overflow-wrap:anywhere}
-</style>
-</head>
-<body><main class="wrap"><div class="brand">VEXING.GUDR / SUPPORT</div><section class="card">
-<div id="compose"><h1>Написать мне</h1><p>Вопросы, сообщения о MText+ и идеи. Ответ можно будет прочитать по личной ссылке, даже без Telegram.</p>
-<form id="contactForm">
-<label for="name">Имя или ник</label><input id="name" maxlength="60" required autocomplete="nickname" placeholder="Как к вам обращаться?">
-<label for="topic">Тема</label><select id="topic"><option>Общий вопрос</option><option>MText+</option><option>Идея / баг-репорт</option></select>
-<label for="message">Сообщение</label><textarea id="message" maxlength="3000" required placeholder="Напишите сообщение..."></textarea>
-<div style="margin:22px 0" class="cf-turnstile" data-sitekey="0x4AAAAAAG3hiyQ4ul7NPi1G" data-theme="dark"></div>
-<button type="submit" id="submit">Отправить</button><p class="muted">Не указывайте пароли и другие секретные данные.</p>
-</form></div>
-<div id="ticketView" class="hide"><h1>Ваше обращение 📬</h1><p>Сохраните ссылку на эту страницу: по ней можно прочитать ответ. Не публикуйте её.</p><p class="link" id="ticketLink"></p><button type="button" id="refresh">Проверить ответы</button><div class="replies" id="replies" aria-live="polite"></div><p><a href="contact.html">Новое обращение</a></p></div>
-<div id="status" class="status" role="status" aria-live="polite"></div>
-</section><p class="muted">Также можно написать в <a href="https://t.me/vexing_dot_gudr_bot">Telegram-бота</a>.</p></main>
-<script>
-(()=>{
-'use strict';
-const API='https://vexing-gudr-bot.viratsmark.workers.dev';
-const $=id=>document.getElementById(id), status=$('status');
-let ticket=null;
-const getTicketFromHash=()=>{const match=location.hash.match(/^#ticket=([0-9a-f-]{36})\.([0-9a-f-]{72})$/);return match?{id:match[1],access:match[2]}:null;};
-async function check(){
-  const t=ticket||getTicketFromHash();if(!t)return;
-  status.textContent='Проверяю ответы...';
-  try{
-    const r=await fetch(`${API}/ticket?id=${encodeURIComponent(t.id)}&access=${encodeURIComponent(t.access)}`);
-    const d=await r.json();if(!r.ok)throw Error(d.error||'Не удалось загрузить обращения.');
-    const box=$('replies');box.textContent='';
-    if(!d.replies?.length){box.textContent='Ответов пока нет. Загляните сюда позднее.';}
-    else for(const item of d.replies){const div=document.createElement('div');div.className='reply';div.textContent=item.text;box.appendChild(div);}
-    status.textContent='';
-  }catch(e){status.textContent=e.message||'Ошибка соединения.';}
-}
-function showTicket(t){ticket=t;location.hash=`ticket=${t.id}.${t.access}`;$('compose').classList.add('hide');$('ticketView').classList.remove('hide');const link=location.href;$('ticketLink').textContent=link;check();}
-$('refresh').addEventListener('click',check);
-$('contactForm').addEventListener('submit',async ev=>{
-  ev.preventDefault();const button=$('submit');button.disabled=true;status.textContent='Отправляем...';
-  const name=$('name').value.trim(),topic=$('topic').value,message=$('message').value.trim();
-  const turnstileToken=document.querySelector('[name="cf-turnstile-response"]')?.value||'';
-  try{
-    if(!turnstileToken)throw Error('Пройдите проверку Turnstile.');
-    if(!name||!message)throw Error('Заполните имя и сообщение.');
-    const r=await fetch(`${API}/contact`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,topic,message,turnstileToken})});
-    const data=await r.json();if(!r.ok||!data.ok)throw Error(data.error||'Не удалось отправить сообщение.');
-    showTicket({id:data.id,access:data.access});status.textContent='✅ Сообщение отправлено!';
-  }catch(e){status.textContent=e.message||'Ошибка отправки.';if(window.turnstile)window.turnstile.reset();}
-  finally{button.disabled=false;}
-});
-const fromHash=getTicketFromHash();if(fromHash)showTicket(fromHash);
-})();
-</script>
-</body></html>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Связь | vexing.gudr</title><link rel="icon" href="vg.png" type="image/png"><link rel="stylesheet" href="style.css"><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script></head><body>
+<header class="masthead"><div class="wrap mast">
+<button id="themeBtn" class="icon-btn" aria-label="Переключить тёмную и светлую тему" title="Сменить тему"><svg id="moon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M25 25A13 13 0 0 1 14 3a13 13 0 1 0 11 22Z"/></svg></button>
+<a class="brand" href="index.html" aria-label="Главная vexing.gudr"><img class="brand-logo" src="vg.png" alt="Логотип V.G"><span class="brand-name">Vexing.gudr</span></a>
+<button class="icon-btn header-user" id="accountBtn" title="Аккаунт" aria-label="Открыть аккаунт"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="16" cy="9" r="6"/><path d="M3 29v-5c0-6 5-9 13-9s13 3 13 9v5H3Z"/></svg></button>
+</div></header>
+<div class="nav-wrap"><nav class="wrap nav" aria-label="Основная навигация">
+<a href="index.html" class="home" aria-label="Домой" title="Домой"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 11 9-8 9 8M5 10v11h14V10M10 21v-7h4v7"/></svg></a>
+<a href="blog.html">Блог</a><a href="music.html">Музыка</a><a href="programs.html">Программы</a><a href="poetry.html">Стихи</a><a href="contact.html">Связь</a>
+<span class="nav-right"><span class="future" title="Ссылка появится после создания сообщества">Discord · скоро</span><span class="future" title="Ссылка появится после создания канала">ТГК · скоро</span></span>
+</nav></div>
+<main class="wrap"><div class="page-lead"><div class="eyebrow">Vexing.gudr / Связь</div><h1>✉️ Связь</h1></div><section class="section" id="contact"><div class="section-title"><h2>✉️ Связь</h2><small>Можно и без аккаунта Telegram</small></div><div class="two"><div class="panel contact"><h3>Написать мне</h3><p class="muted">Твоя заявка отправится мне через нашего облачного бота. После отправки сохрани ссылку на ответы.</p><form id="contactForm"><label class="form-field" for="contactName">Имя или ник</label><input class="input" id="contactName" maxlength="60" required placeholder="Как к вам обращаться?"><label class="form-field" for="contactTopic">Тема</label><select class="input" id="contactTopic"><option>Общий вопрос</option><option>MText+</option><option>Идея / баг-репорт</option></select><label class="form-field" for="contactMessage">Сообщение</label><textarea class="input" id="contactMessage" maxlength="3000" required placeholder="Твоё сообщение..."></textarea><div style="margin:17px 0" class="cf-turnstile" data-sitekey="0x4AAAAAAG3hiyQ4ul7NPi1G" data-theme="auto"></div><button class="primary" type="submit" id="sendBtn">Отправить сообщение →</button><p class="status" id="contactStatus" aria-live="polite"></p><div id="ticketResult" class="ticket"></div></form></div><div class="panel contact"><h3>Социальные сети</h3><p class="muted">Можно написать через Telegram-бота. Остальные сообщества добавим после запуска.</p><div class="chipline"><a href="https://t.me/vexing_dot_gudr_bot" target="_blank" rel="noopener noreferrer">↗ Telegram-бот</a><a href="https://github.com/viratsmark-rgb" target="_blank" rel="noopener noreferrer">↗ Мой GitHub</a></div><p class="note" style="margin-top:22px">Discord-сервер и Telegram-канал пока не созданы. Сейчас на их месте стоят заглушки без ложных ссылок.</p></div></div></section><section id="ticketViewer" class="hidden panel contact ticket-view"><h2>Моё обращение</h2><p class="muted">Ответы доступны по личной ссылке. Не делись ей.</p><button id="refreshTicket" class="outline" type="button">Проверить ответы</button><p id="ticketStatus" class="status" aria-live="polite"></p><div id="ticketReplies" aria-live="polite"></div></section></main><footer class="wrap footer"><span>© <span id="year"></span> vexing.gudr · создаётся с любовью к коду</span><span>Тестовая версия • GitHub Pages</span></footer>
+<div id="accountOverlay" class="overlay" role="presentation"><section class="panel dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="close" id="closeAccount" aria-label="Закрыть">×</button><h2 id="authTitle">Личный кабинет</h2><p class="muted">Страница входа и регистрации готова по дизайну. Для реальных аккаунтов ещё понадобится защищённый сервер авторизации.</p><div class="tabs"><button type="button" id="signInTab" class="sel">Войти</button><button type="button" id="signUpTab">Регистрация</button></div><form id="authPreview"><div id="nickField" class="hidden"><label for="accountNick">Имя пользователя</label><input class="input" id="accountNick" autocomplete="username" placeholder="nickname"></div><label for="accountEmail">Электронная почта</label><input class="input" id="accountEmail" type="email" autocomplete="email" placeholder="name@example.com" required><label for="accountPassword">Пароль</label><input class="input" id="accountPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="Не менее 8 символов"><button id="authSubmit" class="primary" type="submit">Войти</button><p id="authStatus" class="status" aria-live="polite"></p></form><p class="note">Демо-интерфейс: пароли не сохраняются и не отправляются. Никто не может получить права автора через этот экран, пока сервер не будет готов.</p></section></div>
+<script src="site.js" defer></script></body></html>
