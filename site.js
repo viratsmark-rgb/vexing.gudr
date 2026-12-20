@@ -13,10 +13,7 @@ $('signInTab').addEventListener('click',()=>chooseAuth(false));$('signUpTab').ad
 $('authPreview').addEventListener('submit',e=>{e.preventDefault();$('authStatus').textContent='Пока это макет формы. Для настоящей регистрации и прав автора нужен защищённый сервер. Пароль никуда не отправлен.';$('accountPassword').value=''});
 const projects=$('programCards');if(projects){
   // Пишите новые проекты ниже. Никакой панели публикации для программ не нужно.
-  const PROJECTS=[
-    {name:'MText+',version:'v1.0',description:'Текстовый и кодовый редактор на Python.',url:'https://github.com/viratsmark-rgb/vexing.gudr/releases/download/mtext%2B_1.0/MTextPlus_Setup.exe',tags:'Python · Утилита'},
-    {name:'Minesweeper',version:'v1.0',description:'Обычный сапёр без установщика',url:'https://github.com/viratsmark-rgb/vexing.gudr/releases/download/minesweeper1.0/Minesweeper.exe',tags:'Python · Игра'}
-  ];
+  const PROJECTS=[{name:'MText+',version:'v1.0',description:'Текстовый и кодовый редактор на Python.',url:'https://github.com/viratsmark-rgb/vexing.gudr/releases/download/mtext%2B_1.0/MTextPlus_Setup.exe',tags:'Python · Утилита'}];
   PROJECTS.forEach(p=>{const card=document.createElement('article');card.className='panel card';const badge=document.createElement('span');badge.className='pill';badge.textContent=p.tags||'Проект';const h=document.createElement('h3');h.textContent=p.name;const d=document.createElement('p');d.textContent=p.description;const bottom=document.createElement('div');bottom.className='card-footer';const version=document.createElement('small');version.className='muted';version.textContent=p.version||'';bottom.append(version);if(p.url){const link=document.createElement('a');link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';link.className='outline';link.textContent='Скачать ↗';bottom.append(link)}card.append(badge,h,d,bottom);projects.append(card)});
 }
 const API='https://vexing-gudr-bot.viratsmark.workers.dev';
@@ -26,4 +23,3 @@ const contact=$('contactForm');if(contact){
  if(match){const ticket=$('ticketViewer');ticket.classList.remove('hidden');const check=async()=>{const status=$('ticketStatus'),list=$('ticketReplies');status.textContent='Проверяем...';try{const r=await fetch(`${API}/ticket?id=${encodeURIComponent(match[1])}&access=${encodeURIComponent(match[2])}`);const data=await r.json();if(!r.ok)throw Error(data.error||'Не удалось загрузить');list.replaceChildren();if(!data.replies?.length)status.textContent='Ответов пока нет.';else{status.textContent='';data.replies.forEach(entry=>{const item=document.createElement('div');item.className='reply-entry';item.textContent=entry.text;list.append(item)})}}catch(error){status.textContent=error.message||'Ошибка связи'}};$('refreshTicket').addEventListener('click',check);check();}
 }
 })();
-```[cite: 1]
