@@ -14,7 +14,7 @@ $('authPreview').addEventListener('submit',e=>{e.preventDefault();$('authStatus'
 const projects=$('programCards');if(projects){
   // Пишите новые проекты ниже. Никакой панели публикации для программ не нужно.
   const PROJECTS=[
-    {name:'MText+',version:'v1.0',description:'Текстовый и кодовый редактор на Python.',url:'https://github.com/viratsmark-rgb/vexing.gudr/releases/download/mtext%2B_1.0/MTextPlus_Setup.exe',tags:'Python · Утилита'},
+    {name:'MText+ (Windows)',version:'v1.0',description:'Текстовый и кодовый редактор на Python.',url:'https://github.com/viratsmark-rgb/vexing.gudr/releases/download/mtext%2B_1.0/MTextPlus_Setup.exe',tags:'Python · Windows (.exe)'},
     {name:'Htmler (Windows)',version:'v1.0',description:'Редактор HTML на Python с подсветкой синтаксиса, автозакрытием тегов и объяснением строк.',url:'https://github.com/viratsmark-rgb/vexing.gudr/releases/download/htmler-exe-1%2F0/htmler.exe',tags:'Python · Windows (.exe)'},
     {name:'Htmler (macOS)',version:'v1.0',description:'Редактор HTML на Python с подсветкой синтаксиса, автозакрытием тегов и объяснением строк.',url:'https://github.com/viratsmark-rgb/htmler/actions/runs/50610241844/artifacts/17358749636',tags:'Python · macOS (.app)'}
   ];
