@@ -13,7 +13,11 @@ $('signInTab').addEventListener('click',()=>chooseAuth(false));$('signUpTab').ad
 $('authPreview').addEventListener('submit',e=>{e.preventDefault();$('authStatus').textContent='Пока это макет формы. Для настоящей регистрации и прав автора нужен защищённый сервер. Пароль никуда не отправлен.';$('accountPassword').value=''});
 const projects=$('programCards');if(projects){
   // Пишите новые проекты ниже. Никакой панели публикации для программ не нужно.
-  const PROJECTS=[{name:'MText+',version:'v1.0',description:'Текстовый и кодовый редактор на Python.',url:'https://github.com/viratsmark-rgb/vexing.gudr/releases/download/mtext%2B_1.0/MTextPlus_Setup.exe',tags:'Python · Утилита'}];
+  const PROJECTS=[
+    {name:'MText+',version:'v1.0',description:'Текстовый и кодовый редактор на Python.',url:'https://github.com/viratsmark-rgb/vexing.gudr/releases/download/mtext%2B_1.0/MTextPlus_Setup.exe',tags:'Python · Утилита'},
+    {name:'Htmler (Windows)',version:'v1.0',description:'Редактор HTML на Python с подсветкой синтаксиса, автозакрытием тегов и объяснением строк.',url:'https://github.com/viratsmark-rgb/vexing.gudr/releases/download/htmler-exe-1%2F0/htmler.exe',tags:'Python · Windows (.exe)'},
+    {name:'Htmler (macOS)',version:'v1.0',description:'Редактор HTML на Python с подсветкой синтаксиса, автозакрытием тегов и объяснением строк.',url:'https://github.com/viratsmark-rgb/htmler/actions/runs/50610241844/artifacts/17358749636',tags:'Python · macOS (.app)'}
+  ];
   PROJECTS.forEach(p=>{const card=document.createElement('article');card.className='panel card';const badge=document.createElement('span');badge.className='pill';badge.textContent=p.tags||'Проект';const h=document.createElement('h3');h.textContent=p.name;const d=document.createElement('p');d.textContent=p.description;const bottom=document.createElement('div');bottom.className='card-footer';const version=document.createElement('small');version.className='muted';version.textContent=p.version||'';bottom.append(version);if(p.url){const link=document.createElement('a');link.href=p.url;link.target='_blank';link.rel='noopener noreferrer';link.className='outline';link.textContent='Скачать ↗';bottom.append(link)}card.append(badge,h,d,bottom);projects.append(card)});
 }
 const API='https://vexing-gudr-bot.viratsmark.workers.dev';
